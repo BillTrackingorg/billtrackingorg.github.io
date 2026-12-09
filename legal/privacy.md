@@ -9,7 +9,7 @@ htmlTitle: Privacy
 description: What BillTracking collects, why, and how to delete it. No analytics, trackers or visitor logs anywhere, and anything a page keeps stays on your device. An account allows one vote per person on each bill and keeps your followed bills and settings the same across your devices.
 ogTitle: Privacy
 ogDescription: A live, source-linked record of lawmaking
-updated: 11 November 2026
+updated: 9 December 2026
 ---
 
 In short: **this website has no analytics or trackers of any kind, and we receive no visitor logs.** Anything a page keeps for you, such as the filter you set on a feed page or your sign-in session, stays in your browser on your device. You don't need an account to read anything in the app. An account does three things. It allows one vote per person on each bill. It keeps your followed bills and docket keywords the same on every device you sign in on. And it keeps your settings the same on every device. You can delete it in two taps, in the app or on your account page on this website.
@@ -46,7 +46,7 @@ The posts your device downloads also depend on which legislatures you have turne
 
 The app contains no advertising, no third-party analytics and no tracking SDKs.
 
-The app also checks for updates when it starts. The request goes to Expo, the service that delivers our updates, and carries a random identifier for the installation and the app's version. It identifies the installation, not you. If the app failed to start the last time it ran, the request also carries a shortened copy of the app's own crash message, so we can spot a broken release.
+Versions of the app before 1.0.3 also check for updates when they start. The request goes to Expo, the service that delivers our updates, and carries a random identifier for the installation and the app's version. It identifies the installation, not you. If the app failed to start the last time it ran, the request also carries a shortened copy of the app's own crash message, so we can spot a broken release. From version 1.0.3 the app does not check for updates, so it sends none of this.
 
 ^If you sign in
 ## Accounts and votes
@@ -109,6 +109,8 @@ BillTracking is an independent project run by one person, not a company. The dat
 ### Changes
 
 If we change how any of this works, we will update this page and change the date below. We will not quietly start collecting something this page says we do not collect.
+
+**9 December 2026.** From version 1.0.3 the app does not check for updates when it starts, so it no longer sends the random installation identifier that check carried. The paragraph on the update check now says it applies to earlier versions. Nothing new is collected.
 
 **11 November 2026.** The AI line now says that a plain-English version of the official summary is written by AI, and that to write it we send Anthropic the summary's public text and nothing about you. Nothing about what is collected or how it is handled changed.
 
