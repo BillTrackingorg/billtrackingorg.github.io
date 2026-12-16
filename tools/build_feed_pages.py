@@ -17,7 +17,7 @@ cannot drift; its post archive is /<id>/p/ and its bill index /<id>/b/. The
 US's and the EU's pages were this repository's us.html and eu.html, written
 here, until the split moved them.
 
-Standard library only, like tools/generate.py.
+Standard library only.
 
 WHY A GENERATOR FOR TWO PAGES. Because there will not be two. The web-overhaul
 plan's amendment 2 says a legislature is a REGISTRY ROW — id, names, vote
