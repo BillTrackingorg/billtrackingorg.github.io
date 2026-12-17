@@ -7,13 +7,14 @@
 #    A post that belongs to a bill points its canonical at that bill (below).
 #  • /<legislature>/b/<slug> — the INDEXABLE unit: one page per bill (bounded by bills
 #    that MOVE, not by time), showing the same merged path the app's bill screen
-#    shows (parity proven by the app's scripts/check-permalinks.js). Post pages
-#    are its citations. Bill pages carry `noindex` until the owner's Gate-2 flip
-#    (INDEX_BILL_PAGES in the generator) — published now as citations only.
+#    shows, drawn by the app's own code (below). Post pages are its citations and
+#    stay `noindex`; the bill pages and their index (/<legislature>/b/) are indexed
+#    since the owner's Gate-2 flip (2026-08-19; INDEX_BILL_PAGES in the app's
+#    src/site/chrome.ts), unless their legislature is being tested.
 #  • /corrections/ — the PUBLIC CORRECTIONS LOG (owner ruling 2026-09-06, "one
 #    card, not two"): one row per post the record carries a correction for, in the
-#    same words the card, the post page and the bill row use. Indexable, unlike
-#    everything else this job writes: site/legal/terms.md promises errors are
+#    same words the card, the post page and the bill row use. Indexable whatever
+#    INDEX_BILL_PAGES says: site/legal/terms.md promises errors are
 #    "logged publicly" and site/accuracy.html points a reader straight at it.
 #
 # THE RENDERER IS THE APP'S OWN CODE. tools/bt-site.cjs is `bt-core` compiled
@@ -483,9 +484,7 @@ jobs:
 
       # The renderer scans the feed dir for *-overrides.jsonl itself. It renders
       # into a scratch dir — never straight into the checkout — so the guards
-      # below can compare before anything in the repo changes. Bill pages carry
-      # `noindex` until the Gate-2 flip (INDEX_BILL_PAGES); this run publishes
-      # them as citations only.
+      # below can compare before anything in the repo changes.
       #
       # It EXITS NON-ZERO on anything that would make a page untrustworthy, so a
       # failed render commits nothing (loudness doctrine). Ordinary gaps — a
