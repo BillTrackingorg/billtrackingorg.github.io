@@ -16,6 +16,10 @@
 #    same words the card, the post page and the bill row use. Indexable whatever
 #    INDEX_BILL_PAGES says: site/legal/terms.md promises errors are
 #    "logged publicly" and site/accuracy.html points a reader straight at it.
+#  • /methodology/ — HOW WE CHOOSE WHAT TO POST (the app's DECISIONS D48): each live
+#    legislature's sources, what it posts and what stays on the bill page, which
+#    new bills post and what proves a step, in the app's own words. Indexable;
+#    site/accuracy.html and the process pages link it.
 #
 # THE RENDERER IS THE APP'S OWN CODE. tools/bt-site.cjs is `bt-core` compiled
 # from the app repo's TypeScript (web-overhaul plan §12(1), D27): the adapter,
@@ -93,7 +97,7 @@
 # nothing in a legislature's repository can drift.
 #
 # THIS REPOSITORY'S OWN RUN (schedule, dispatch) writes no legislature's pages. It
-# writes the one public /corrections/ log, which lists every legislature's
+# writes the /methodology/ page and the one public /corrections/ log, which lists every legislature's
 # corrections (--list-legislatures: it reads every launched legislature, each row
 # linking under its id), and the FORWARDING PAGES at every address the US's and the
 # EU's pages had before they moved under /us/ and /eu/ (/p/<id>, /b/<polity>/<slug>,
@@ -541,6 +545,16 @@ jobs:
           else
             echo "::error::the renderer produced no /corrections/ page — this repo's tools/bt-site.cjs predates it. Rebuild and commit the renderer. The other trees are published as normal and any already-published corrections/ is left as it is."
           fi
+          # /methodology/ (the app's DECISIONS D48): the main run's alone, written on every
+          # run, and loud-not-fatal for the reason the corrections log is: a renderer that
+          # predates the page must not freeze the rest of the publish.
+          if [ -z "$LEG" ]; then
+            if [ -f out/methodology/index.html ]; then
+              echo "rendered the methodology page"
+            else
+              echo "::error::the renderer produced no /methodology/ page — this repo's tools/bt-site.cjs predates it. Rebuild and commit the renderer. The other trees are published as normal and any already-published methodology/ is left as it is."
+            fi
+          fi
           # ⚠️ AND THE SAME STALENESS, IN THE ONE PLACE IT CAN BE SEEN AT ALL
           # (added 2026-09-09). On 2026-09-08 a commit added 187 lines to
           # feed.css, bumped the six hand-written carriers to ?v=20, and never
@@ -601,6 +615,7 @@ jobs:
             stray=$(git ls-tree --name-only HEAD | grep -Evx '[.]github|[.]nojekyll|404[.]html|index[.]html|p|b|view|bill-sitemap[.]xml' || true)
             [ -z "$stray" ] || { echo "::error::this legislature's repository holds files this workflow does not write — refusing to publish over them: $stray"; exit 1; }
             [ ! -e corrections ] || { echo "::error::this legislature's repository holds a corrections/ folder: the one public corrections log is the main site's — refusing to publish"; exit 1; }
+            [ ! -e methodology ] || { echo "::error::this legislature's repository holds a methodology/ folder: the methodology page is the main site's — refusing to publish"; exit 1; }
           fi
           # p/ and b/ must contain ONLY generated files. Anything else = someone
           # hand-placed a file there; refuse rather than silently delete it.
@@ -616,6 +631,11 @@ jobs:
           if [ -d corrections ]; then
             stray=$(find corrections -type f | grep -Ev '^corrections/index\.html$' || true)
             [ -z "$stray" ] || { echo "::error::corrections/ contains unexpected files — refusing to replace it: $stray"; exit 1; }
+          fi
+          # methodology/ likewise: workflow-owned, exactly one file.
+          if [ -d methodology ]; then
+            stray=$(find methodology -type f | grep -Ev '^methodology/index\.html$' || true)
+            [ -z "$stray" ] || { echo "::error::methodology/ contains unexpected files — refusing to replace it: $stray"; exit 1; }
           fi
           # view/ is workflow-owned too — the published packaged form of this same
           # render (plan §12(1)). Same rule as p/ and b/: anything else in there
@@ -693,6 +713,11 @@ jobs:
             rm -rf corrections
             cp -r out/corrections corrections
           fi
+          # methodology/ by the same rule: replaced only when this render produced it.
+          if [ -z "$LEG" ] && [ -f out/methodology/index.html ]; then
+            rm -rf methodology
+            cp -r out/methodology methodology
+          fi
           # [2026-10-29, the website split] A legislature's own site also needs its bill
           # sitemap and the files a
           # reader's browser asks for there, written from the main repository on every run
@@ -718,6 +743,8 @@ jobs:
           # (or was published by an earlier run) the directory exists and is staged
           # exactly as before.
           if [ -d corrections ]; then git add -A corrections; fi
+          # methodology/ is optional in the pathspec for the same reason.
+          if [ -d methodology ]; then git add -A methodology; fi
           # ⚠️ A VIEW FILE WHOSE ONLY CHANGE IS ITS STAMP IS NOT COMMITTED (2026-10-29, the
           # app's feed scale build). Every render stamps every view file's top-level
           # `built_at`, so one real change to one post re-wrote all of view/v1/bills/ for
@@ -752,7 +779,7 @@ jobs:
             git commit -q -m "permalinks: the corrections log, and $new post + $newb bill forwarding pages, from the published feed"
           fi
           # The repo also takes owner pushes; a race is ordinary. p/, b/,
-          # corrections/ and view/ are ours alone, so a rebase can never conflict
+          # corrections/, methodology/ and view/ are ours alone, so a rebase can never conflict
           # with a hand-authored file. A 15-minute cadence makes the race
           # commoner, not different.
           for attempt in 1 2 3; do
