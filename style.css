@@ -35,6 +35,8 @@
   --royal: #003399;         /* EU official blue */
   --royal-deep: #002573;
   --ca-red: #A8151B;        /* Canada's main colour (the app's caRed) */
+  --ca-red-deep: #7A1014;
+  --fip-red: #EB2D37;       /* Canada's flag red, its chrome (the app's fipRed) */
   --gold: #FFCC00;          /* EU official gold */
   --gold-text: #8A6D00;     /* gold, dark enough for text on light */
   --red: #BB133E;           /* US official red — hairlines only */
@@ -47,6 +49,7 @@
   --line-soft: #E9EEF6;
   --wash: #EFF4FB;
   --wash-eu: #EDF1FB;
+  --wash-ca: #FBEFEE;
   --product-blue: #05327D; /* the product blue, the midpoint of the US and EU blues */
   --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
   --sans: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI',
