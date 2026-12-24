@@ -179,6 +179,28 @@ LEGISLATURES: dict[str, dict[str, str]] = {
             "since 17 July 2026."
         ),
     },
+    "ca": {
+        # The registry's names, explainer and accent (Canada, being tested). The
+        # page words below are provisional, after the US and EU rows, for the
+        # owner's copy pass; they claim nothing the run design has not settled.
+        "polity_name": "Parliament of Canada",
+        "eyebrow": "Canada tracker",
+        "h1": "The Canada feed",
+        "intro": (
+            "A live feed of the Parliament of Canada — bills as they move, "
+            "from the official record at parl.ca. {window}."
+        ),
+        "window": "Now in the current session",
+        "explainer_url": "/ca-process",
+        "explainer_label": "How a bill becomes law",
+        "accent": "#A8151B",
+        "title": "The Canada feed — Parliament as it moves | BillTracking",
+        "og_title": "The Canada feed — Parliament as it moves",
+        "description": (
+            "A live feed of the Parliament of Canada — bills as they move, "
+            "from the official record at parl.ca. Now in the current session."
+        ),
+    },
 }
 
 CURRENT = ' aria-current="page"'
