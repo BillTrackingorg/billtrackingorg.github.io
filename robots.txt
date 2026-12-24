@@ -15,6 +15,11 @@ Disallow: /.github/
 # pages) and its one workflow file are kept out of search the same way.
 Disallow: /*/view/
 Disallow: /*/.github/
+# One file under view/ stays readable: each legislature's registry, which its own bot
+# reads, through a client that obeys this file, to learn whether it is live before it
+# posts anywhere but the feed (the New-Legislature Charter: "The broadcaster posts only
+# while the legislature is live"). The longer rule wins (RFC 9309).
+Allow: /*/view/v1/registry.json$
 
 # The hand-maintained top-level pages, then each legislature's two: its BILL pages
 # under /<id>/b/ (the indexable unit — one page per bill, Gate 2 flipped 2026-08-19)
