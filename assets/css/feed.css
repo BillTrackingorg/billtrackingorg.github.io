@@ -237,6 +237,14 @@ button[disabled],
   --accent-chip-border: #C3CFEE;
 }
 
+.card[data-polity="ca"] {
+  --accent: var(--ca-red);
+  --accent-wash: var(--wash-ca);
+  --accent-chip-text: var(--ca-red-deep);
+  --glyph-band: var(--ca-red);
+  --accent-chip-border: #EDC4C1;
+}
+
 .card.is-highlighted { border-color: var(--accent); border-width: 1.5px; padding: 12.5px 14.5px; }
 
 .card-head {
@@ -1126,6 +1134,18 @@ button[disabled],
   --accent-chip-border: #C3CFEE;
   --accent-chip-text: var(--royal-deep);
 }
+.bt-notif[data-polity="ca"],
+.bt-shown[data-polity="ca"],
+.bt-docket[data-polity="ca"],
+.vl-tabs[data-polity="ca"],
+.vl-row[data-polity="ca"],
+.bill-wrap[data-polity="ca"],
+.bt-sw[data-kwadd][data-polity="ca"] {
+  --accent: var(--ca-red);
+  --accent-wash: var(--wash-ca);
+  --accent-chip-border: #EDC4C1;
+  --accent-chip-text: var(--ca-red-deep);
+}
 
 .bt-tseg {
   display: flex;
@@ -1765,6 +1785,12 @@ span.bt-tex { cursor: default; }
   --accent-soft: rgba(0, 51, 153, 0.10);
   --accent-hair: var(--gold);
   --accent-wash: var(--wash-eu);
+}
+.feed-page[data-polity="ca"] {
+  --accent: var(--ca-red);
+  --accent-soft: rgba(168, 21, 27, 0.10);
+  --accent-hair: var(--ca-red);
+  --accent-wash: var(--wash-ca);
 }
 
 .bt-barwrap {
