@@ -180,15 +180,20 @@ LEGISLATURES: dict[str, dict[str, str]] = {
         ),
     },
     "ca": {
-        # The registry's names, explainer and accent (Canada, being tested). The
-        # page words below are provisional, after the US and EU rows, for the
-        # owner's copy pass; they claim nothing the run design has not settled.
+        # The registry's names, explainer and accent (Canada, being tested).
+        # OWNER WORDS PENDING (Canada): the page words below, after the US and
+        # EU rows, for the owner's copy pass; they claim nothing the run design
+        # has not settled.
         "polity_name": "Parliament of Canada",
         "eyebrow": "Canada tracker",
         "h1": "The Canada feed",
+        # Tracking since (D30): the registry's `feedSince` month until Canada
+        # publishes its first post, then that post's day, as the US and EU rows
+        # name theirs.
         "intro": (
             "A live feed of the Parliament of Canada — bills as they move, "
-            "from the official record at parl.ca. {window}."
+            "from the official record at parl.ca. {window}; tracking since "
+            "December 2026."
         ),
         "window": "Now in the current session",
         "explainer_url": "/ca-process",
@@ -198,7 +203,8 @@ LEGISLATURES: dict[str, dict[str, str]] = {
         "og_title": "The Canada feed — Parliament as it moves",
         "description": (
             "A live feed of the Parliament of Canada — bills as they move, "
-            "from the official record at parl.ca. Now in the current session."
+            "from the official record at parl.ca. Now in the current "
+            "session; tracking since December 2026."
         ),
     },
 }
