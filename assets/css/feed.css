@@ -245,6 +245,14 @@ button[disabled],
   --accent-chip-border: #EDC4C1;
 }
 
+.card[data-polity="uk"] {
+  --accent: var(--uk-blue);
+  --accent-wash: var(--wash-uk);
+  --accent-chip-text: var(--uk-blue-deep);
+  --glyph-band: var(--uk-red);
+  --accent-chip-border: #C6CDE5;
+}
+
 .card.is-highlighted { border-color: var(--accent); border-width: 1.5px; padding: 12.5px 14.5px; }
 
 .card-head {
@@ -1147,6 +1155,19 @@ button[disabled],
   --accent-chip-text: var(--ca-red-deep);
 }
 
+.bt-notif[data-polity="uk"],
+.bt-shown[data-polity="uk"],
+.bt-docket[data-polity="uk"],
+.vl-tabs[data-polity="uk"],
+.vl-row[data-polity="uk"],
+.bill-wrap[data-polity="uk"],
+.bt-sw[data-kwadd][data-polity="uk"] {
+  --accent: var(--uk-blue);
+  --accent-wash: var(--wash-uk);
+  --accent-chip-border: #C6CDE5;
+  --accent-chip-text: var(--uk-blue-deep);
+}
+
 .bt-tseg {
   display: flex;
   flex-wrap: wrap;
@@ -1791,6 +1812,13 @@ span.bt-tex { cursor: default; }
   --accent-soft: rgba(168, 21, 27, 0.10);
   --accent-hair: var(--ca-red);
   --accent-wash: var(--wash-ca);
+}
+
+.feed-page[data-polity="uk"] {
+  --accent: var(--uk-blue);
+  --accent-soft: rgba(1, 33, 105, 0.10);
+  --accent-hair: var(--uk-red);
+  --accent-wash: var(--wash-uk);
 }
 
 .bt-barwrap {
