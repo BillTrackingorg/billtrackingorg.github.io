@@ -340,6 +340,11 @@ jobs:
             echo "${bot}-overrides: $(grep -c . "feed/${prefix}overrides.jsonl" || true) lines"
           done 3< legislatures.txt
           if [ -n "$LEG" ] && [ "$(ls feed/${LEG}-20*.jsonl 2>/dev/null | wc -l)" -eq 0 ]; then
+            # A legislature that has published post pages had months: none now means they vanished, and the shrink
+            # guards never run on a run with nothing to render.
+            if [ -n "$(find p -name '*.html' ! -name index.html -print -quit 2>/dev/null)" ]; then
+              echo "::error::${LEG} has post pages published, but no month file of its loads — a published month cannot vanish; refusing to render a shrunken site"; exit 1
+            fi
             echo "nothing to render: ${LEG} has published no month file yet"
             echo "render=false" >> "$GITHUB_OUTPUT"
             exit 0
