@@ -289,21 +289,24 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p feed
-          # The list is read with a time limit and one retry (a stalled API must not hold the run to its timeout). It
-          # counts only if it is whole and holds month files at all: a list with none cannot be the feed's.
+          # The list is read with a time limit and one retry, 5 s apart (a stalled API must not hold the run to its
+          # timeout). It counts only if it is whole and holds month files at all: a list with none cannot be the feed's.
           listed=0
           for attempt in 1 2; do
+            [ "$attempt" = 1 ] || sleep 5
             if timeout 20 gh api 'repos/BillTrackingorg/billtracking-feed/git/trees/main' > feed-root.json 2> feed-root.err \
                && [ "$(jq -r '.truncated' feed-root.json 2> /dev/null)" = "false" ] \
                && jq -r '.tree[] | select(.type == "blob") | .path' feed-root.json > feed-root.txt 2> /dev/null \
-               && grep -q '\.jsonl$' feed-root.txt; then
+               && grep -qE '20[0-9]{2}-[0-9]{2}\.jsonl$' feed-root.txt; then
               listed=1; break
             fi
           done
           if [ "$listed" = "1" ]; then
-            echo "the data repo lists $(grep -c '\.jsonl$' feed-root.txt || true) .jsonl files at its root"
+            echo "the data repo lists $(grep -cE '20[0-9]{2}-[0-9]{2}\.jsonl$' feed-root.txt || true) month files at its root"
           else
-            echo "::warning::the data repo's file list could not be read whole ($(head -c 200 feed-root.err 2> /dev/null | tr '\n' ' ')): every month since each legislature's first is asked for, and a month with no file fails this run"
+            why=$(head -c 200 feed-root.err 2> /dev/null | tr '\r\n' '  ')
+            [ -n "${why// }" ] || why="no error text: a time-out, or an answer that is cut short, holds no month file or is not the list"
+            echo "::warning::the data repo's file list could not be read whole (${why}): every month since each legislature's first is asked for, and a month with no file fails this run"
           fi
           fetch() {  # fetch URL DEST -> echoes the HTTP code (000 on transport failure)
             # -L (2026-10-29, the app's feed scale build): the feed is read at its own address;
