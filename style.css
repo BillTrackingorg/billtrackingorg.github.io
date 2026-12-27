@@ -545,8 +545,8 @@ a:hover { color: var(--royal); }
     radial-gradient(120% 140% at 85% -20%, #CC2A31 0%, #B51C23 45%, var(--ca-red) 100%);
 }
 
-/* The UK's two lighter stops lift its blue as the US hero's lift its navy (the same hue,
-   lightness and saturation steps); provisional, with the UK's other derived shades. */
+/* The UK's two lighter stops lift its blue as the US hero's lift its navy: the UK's own hue,
+   with the US stops' lightness and saturation steps; provisional, with its other derived shades. */
 .hero.uk {
   background:
     radial-gradient(120% 140% at 85% -20%, #0F3A9A 0%, #032779 45%, var(--uk-blue) 100%);
