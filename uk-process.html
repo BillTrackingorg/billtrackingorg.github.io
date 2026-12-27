@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://billtrackingorg.github.io https://feed.billtracking.org https://skqngxvuncdavlshkepb.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
+<!-- OWNER WORDS PENDING (UK): the page's title, its search description, and its link preview's title and description -->
+<title>How a bill becomes law in the UK — and how we track it | BillTracking</title>
+<meta name="description" content="The path of a public bill through the UK Parliament — its readings in the House of Commons and the House of Lords, committee and report stages, exchanges between the two Houses, and Royal Assent — with the updates BillTracking posts at every stage.">
+<!-- The UK is being tested: this page stays out of search engines until it goes live. -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://billtracking.org/uk-process">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="BillTracking">
+<meta property="og:url" content="https://billtracking.org/uk-process">
+<meta property="og:title" content="How a bill becomes law in the UK — and how we track it">
+<meta property="og:description" content="Every stage of a public bill in the UK Parliament, with the updates BillTracking posts at each step. From UK Parliament's bills data and Hansard.">
+<meta property="og:image" content="https://billtracking.org/assets/og/billtracking-og-v1.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The BillTracking.org logo: the Lady Justice emblem above the wordmark, in white on blue">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image:alt" content="The BillTracking.org logo: the Lady Justice emblem above the wordmark, in white on blue">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/favicon-180.png">
+<link rel="stylesheet" href="/style.css?v=8">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="/">BillTracking<span class="tld">.org</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/us/">Feed</a>
+      <a href="/educators">Educators</a>
+      <a href="/accuracy">Accuracy</a>
+      <a href="/about">About</a>
+      <a class="nav-signin" id="bt-nav-account" href="/account">Sign in</a>
+      <button class="nav-bell" id="bt-nav-bell" type="button" aria-label="Notifications" hidden><svg class="nav-bell-glyph" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6"/><path d="M9 17v1a3 3 0 0 0 6 0v-1"/></svg><span class="nav-bell-badge"></span></button>
+    </nav>
+  </div>
+</header>
+
+<main class="uk-page">
+
+<!-- OWNER WORDS PENDING (UK): the eyebrow, the heading and the opening paragraph, with its line that the UK is being tested (Canada's) -->
+<div class="hero uk">
+  <div class="hero-inner">
+    <p class="eyebrow">United Kingdom</p>
+    <h1>How a bill becomes law — and how we track it</h1>
+    <p class="lede">A bill is a proposal for a new law. If it passes every stage in the <strong>House of
+    Commons</strong> and the <strong>House of Lords</strong>, it receives <strong>Royal Assent</strong> and
+    becomes an Act of Parliament. This is the path it takes — and at each stage, the update
+    <strong>BillTracking</strong> posts, drawn from UK Parliament's bills data and Hansard. The UK is still
+    being tested, so its posts may contain mistakes.</p>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <!-- OWNER WORDS PENDING (UK): the section's heading and opening lines; and the labels in every gold-tagged box on this page, which are the posts' labels as the UK bot writes them (its ukbill/compose.py, provisional there too), so a label changed there changes here -->
+    <p class="eyebrow on-light">The path of a bill</p>
+    <h2>From first reading to Royal Assent</h2>
+    <p class="measure-wide muted">The gold-tagged boxes show the labels the feed's posts carry for each
+    step. Each post is about one step of one bill. A bill can start in either House: the stages below
+    follow one that starts in the House of Commons, and one that starts in the House of Lords follows the
+    same stages, beginning there.</p>
+
+    <ol class="steps">
+
+      <!-- OWNER WORDS PENDING (UK): step 1 and its note, with the sentence on private and hybrid bills, whose words the explainer pack (L6) keeps for the owner -->
+      <li class="step">
+        <span class="step-no" aria-hidden="true">1</span>
+        <h3>Introduction and first reading</h3>
+        <p>Government bills are introduced by ministers. A backbench MP can introduce a private member's
+        bill through the ballot drawn early in each session, under the Ten Minute Rule, or by presenting
+        it, and a peer can introduce one in the House of Lords. Parliament refers to a bill by its title,
+        and so does the feed. First reading is the formal introduction: in the House of Commons the bill
+        is read the first time without any question being put, so it is not a decision on the bill's
+        merits or prospects.</p>
+        <p>Most bills are public bills, which apply to everyone alike. Private bills affect particular
+        people or places, and hybrid bills combine the two. BillTracking follows public bills only.</p>
+        <div class="onfeed">
+          <p class="onfeed-label">On the feed</p>
+          <div class="chips">
+            <span class="chip">First reading (Commons)</span>
+            <span class="chip">First reading (Lords)</span>
+          </div>
+        </div>
+        <p class="small muted">Government bills and Commons ballot bills are posted when they are
+        introduced. Other private members' bills are posted once they make progress: presentation and Ten
+        Minute Rule bills when they are read a second time in the House of Commons, and Lords private
+        members' bills when the House of Commons takes them up. Few bills of those kinds become law, and
+        posting every one would bury the steps that matter. A bill appears in BillTracking with its first
+        post; from then on its page shows every step, including the ones not posted.</p>
+      </li>
+
+      <!-- OWNER WORDS PENDING (UK): step 2, with its box on how the Houses decide (the count on a Commons second or third reading, as the owner accepted it on 2026-12-27; the explainer pack's L2 holds every other stage to no count) -->
+      <li class="step">
+        <span class="step-no" aria-hidden="true">2</span>
+        <h3>Second reading</h3>
+        <p>Second reading comes next. In the House of Commons, a bill read a second time stands committed
+        to a public bill committee unless the House orders otherwise: to a committee of the whole House,
+        or to a select or joint committee. A few bills have their second reading debate in a second
+        reading committee, and the House itself still decides. If the House of Commons negatives the
+        question that a bill be read a second time, the bill makes no further progress.</p>
+        <div class="onfeed">
+          <p class="onfeed-label">On the feed</p>
+          <div class="chips">
+            <span class="chip">Second reading (Commons)</span>
+            <span class="chip">Second reading committee (Commons)</span>
+            <span class="chip neg">Second reading negatived (Commons)</span>
+          </div>
+        </div>
+        <div class="branch">
+          <h4>How the Houses decide</h4>
+          <p>Each question is first decided on the voices — "Aye" or "No" in the House of Commons,
+          "Content" or "Not Content" in the House of Lords — and the chair judges the result. A division, a
+          recorded and counted vote, is held only if that judgement is challenged, so a stage decided
+          without numbers is ordinary procedure, not missing data. When the House of Commons divides on a
+          second or third reading, the post gives the count. It comes from Commons Votes, the Commons' own
+          record of its votes, and is shown only when it agrees with Hansard. No other post carries a
+          count, and a post without one does not say how its question was decided.</p>
+        </div>
+      </li>
+
+      <!-- OWNER WORDS PENDING (UK): step 3 and its note -->
+      <li class="step">
+        <span class="step-no" aria-hidden="true">3</span>
+        <h3>Committee stage</h3>
+        <p>A committee can amend the bill, and its amendments become part of the bill as soon as they are
+        made. The House keeps control: it can amend the bill further at report stage, send it back to a
+        committee, and decide at third reading whether to pass it.</p>
+        <p>Not every bill has every stage. The House of Lords can decide that a bill needs no committee
+        stage, which is routine for some bills and not a rejection, and Consolidated Fund and
+        Appropriation bills pass with no committee stage at all. So a short path on a bill's page is not,
+        by itself, a sign that anything is missing.</p>
+        <div class="onfeed">
+          <p class="onfeed-label">On the feed</p>
+          <div class="chips">
+            <span class="chip">Committee stage (Commons)</span>
+            <span class="chip">Order of Commitment discharged (Lords)</span>
+            <span class="chip">Committee negatived (Lords)</span>
+          </div>
+        </div>
+        <p class="small muted">A post says that a committee reported the bill with amendments only where
+        Hansard says so.</p>
+      </li>
+
+      <!-- OWNER WORDS PENDING (UK): step 4 -->
+      <li class="step">
+        <span class="step-no" aria-hidden="true">4</span>
+        <h3>Report stage and third reading</h3>
+        <p>At report stage the whole House reviews the bill as it left committee and can make further
+        changes; some bills have no report stage. At third reading the House decides whether to pass the
+        bill in this form. In the House of Lords, amendments can still be made at third reading.</p>
+        <div class="onfeed">
+          <p class="onfeed-label">On the feed</p>
+          <div class="chips">
+            <span class="chip">Report stage (Commons)</span>
+            <span class="chip">Third reading (Commons)</span>
+          </div>
+        </div>
+      </li>
+
+      <!-- OWNER WORDS PENDING (UK): step 5 -->
+      <li class="step">
+        <span class="step-no" aria-hidden="true">5</span>
+        <h3>The other House</h3>
+        <p>The bill then goes through the same stages in the other House: a House of Commons bill in the
+        House of Lords, a House of Lords bill in the House of Commons. The feed posts its first reading in
+        the second House.</p>
+        <div class="onfeed">
+          <p class="onfeed-label">On the feed</p>
+          <div class="chips">
+            <span class="chip">First reading (Lords)</span>
+            <span class="chip">Second reading (Lords)</span>
+            <span class="chip">Committee stage (Lords)</span>
+            <span class="chip">Report stage (Lords)</span>
+            <span class="chip">Third reading (Lords)</span>
+          </div>
+        </div>
+      </li>
+
+      <!-- OWNER WORDS PENDING (UK): step 6, with the Parliament Acts, and its note -->
+      <li class="step">
+        <span class="step-no" aria-hidden="true">6</span>
+        <h3>Two Houses, one text</h3>
+        <p>Both Houses must agree the same text. Each House considers the other's amendments, and the two
+        can exchange amendments, and their reasons for disagreeing, more than once. If they reach
+        stalemate, the bill is normally lost.</p>
+        <p>Under the Parliament Acts 1911 and 1949, a bill the House of Commons has passed can, in set
+        circumstances, receive Royal Assent without the House of Lords agreeing to it. The bills data
+        shows such a bill's stages and its assent, never the Speaker's certificate, and the feed posts that
+        assent as it posts any other.</p>
+        <div class="onfeed">
+          <p class="onfeed-label">On the feed</p>
+          <div class="chips">
+            <span class="chip">Consideration of Lords amendments (Commons)</span>
+            <span class="chip">Consideration of Commons amendments and / or reasons (Lords)</span>
+            <span class="chip">Consideration of Lords message (Commons)</span>
+          </div>
+        </div>
+        <p class="small muted">These labels are the bills data's own names for the stages. They do not say
+        which way the House decided, so the post does not either. Each round of exchanges is its own
+        post.</p>
+      </li>
+
+      <!-- OWNER WORDS PENDING (UK): step 7 and its note, on Royal Assent and coming into force (the copy law's Royal Assent ruling) -->
+      <li class="step">
+        <span class="step-no" aria-hidden="true">7</span>
+        <h3>Royal Assent</h3>
+        <p>When both Houses have agreed the bill, or the Parliament Acts apply, it receives <strong>Royal
+        Assent</strong>, notified to each House by its Speaker, and becomes an Act of Parliament. The feed
+        posts the assent from Parliament's own record of it.</p>
+        <p>Becoming an Act is not the same as being in force. An Act's provisions come into force as the
+        Act itself provides: some may take effect at assent, others on later days set by the Act or by
+        commencement regulations. The feed does not post those dates. An Act's authoritative text is
+        published on <a href="https://www.legislation.gov.uk">legislation.gov.uk</a>.</p>
+        <div class="onfeed">
+          <p class="onfeed-label">On the feed</p>
+          <div class="chips">
+            <span class="chip">Royal Assent — now an Act of Parliament</span>
+          </div>
+        </div>
+        <p class="small muted">The post reports the assent on its own. It does not wait for the Act's
+        chapter number or a link to its text, which the bills data can take weeks to add.</p>
+      </li>
+
+    </ol>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <!-- OWNER WORDS PENDING (UK): the section on how bills end -->
+    <p class="eyebrow on-light">When bills end</p>
+    <h2>A bill lives within one session</h2>
+    <p class="measure-wide muted">Parliament works in sessions. A session ends with prorogation, and a
+    Parliament ends with its dissolution before a general election. A public bill that has not received
+    Royal Assent by the end of its session falls, unless it is carried over, and at a dissolution every
+    bill falls.</p>
+    <p class="measure-wide muted">A government bill in the House of Commons can be carried over into the
+    next session by a carry-over motion, once only. It is then presented again and read a first and
+    second time without any question being put: the same bill resuming, not a new one. Its proceedings
+    lapse twelve months after its first reading unless the House extends them. Some government bills in
+    the House of Lords can be carried over too.</p>
+    <p class="measure-wide muted">A bill can also end by being withdrawn by its sponsor or, rarely, by
+    being negatived on a question, after which it makes no further progress.</p>
+    <p class="measure-wide muted">The feed posts a withdrawal, and a second reading the House of Commons
+    has negatived. It posts a carry-over, any extension of it and the bill's resumption once a later stage
+    confirms them, so these often come late, or appear only on the bill's page. A bill that falls at the
+    end of a session is not posted; its page shows that it fell. The feed never adds a cause.</p>
+    <div class="onfeed">
+      <p class="onfeed-label">On the feed</p>
+      <div class="chips">
+        <span class="chip neg">Withdrawn</span>
+        <span class="chip">Carry-over motion (Commons)</span>
+        <span class="chip">Carry-over extension (Commons)</span>
+        <span class="chip">Bill reintroduced (Commons)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <!-- OWNER WORDS PENDING (UK): the sources box, the line on the government's Explanatory Notes (in the registry's words for them), and the place of the Open Parliament Licence statement on this page (its words are the licence's own) -->
+    <div class="sources">
+      <p class="eyebrow on-light" style="margin-bottom:0.8rem">Where the data comes from</p>
+      <dl>
+        <dt>UK Parliament's bills data — the Bills service at bills.parliament.uk</dt>
+        <dd>Every bill, its stages and the days they are set for, read from the data the service publishes
+        for computers to read. It lists sittings in advance and does not record what happened at them, and
+        some listed sittings never happen, so a listing or a date passing is never enough to post a
+        step.</dd>
+        <dt>Hansard — Parliament's official report of what was said and decided in each House</dt>
+        <dd>A step is posted once the House's decision is in Hansard, in the fixed words the record uses,
+        such as "Bill read a second time". The feed reaches that entry through the bills data's own link to
+        the debate, so it is the right bill and the right stage. If the bills data never links the debate,
+        the step is posted once the bill has moved on to a later stage it could not have reached without
+        it. First readings and Royal Assent are posted from Parliament's own record of them, and a
+        withdrawal from the bill's own record. If the bills data and Hansard disagree, nothing is posted
+        until it is resolved.</dd>
+        <dt>Commons Votes — the House of Commons' own record of its votes</dt>
+        <dd>The count on a Commons second or third reading, shown only when it agrees with Hansard.</dd>
+      </dl>
+      <p class="small muted" style="margin-top:1rem">Some posts also quote the government's Explanatory
+      Notes on the bill, word for word and labelled as the government's. The department responsible for a
+      bill prepares them to assist the reader and to help inform debate on it; they are not part of the
+      bill and have not been endorsed by Parliament.</p>
+      <p class="small muted"><a href="https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/">Contains Parliamentary information licensed under the Open Parliament Licence v3.0.</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- OWNER WORDS PENDING (UK): the closing band (Canada's words) -->
+<div class="cta-band">
+  <div class="wrap center">
+    <h2>Now watch the other systems</h2>
+    <p>The US Congress and the European Union make law by their own routes. Seeing them side by
+    side is the point.</p>
+    <div class="btn-row" style="justify-content:center">
+      <a class="btn btn-gold" href="/us-process">How a US bill becomes law →</a>
+      <a class="btn btn-outline-light" href="/eu-process">How an EU law is made →</a>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="wordmark" href="/">BillTracking<span class="tld">.org</span></a>
+        <p>An independent project publishing live legislative feeds, drawn from each
+        legislature's official record. Not affiliated with, or endorsed by, the United
+        States Congress, the European Union, or any government body.</p>
+        <div class="footer-app"><a class="store-badge" href="https://play.google.com/store/apps/details?id=org.billtracking.application"><svg class="store-badge-mark" viewBox="0 0 33.1 37.9" aria-hidden="true" focusable="false"><path fill="#00D7FE" d="M0 0 18.7 21 0 37.9Z"/><path fill="#00F076" d="M0 0 25 14.8 18.7 21Z"/><path fill="#FFC900" d="M18.7 21 25 14.8 33.1 21 24.9 27.5Z"/><path fill="#FF3A44" d="M0 37.9 18.7 21 24.9 27.5Z"/></svg><span class="store-badge-name">Google Play</span></a><a class="store-badge" href="https://apps.apple.com/app/id6805670240"><svg class="store-badge-mark store-badge-mark-apple" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg><span class="store-badge-name">App Store</span></a></div>
+      </div>
+      <div>
+        <h5>Pages</h5>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/us/">Feed</a></li>
+          <li><a href="/educators">Educators</a></li>
+          <li><a href="/accuracy">Accuracy</a></li>
+          <li><a href="/about">About</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Legal</h5>
+        <ul>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/terms">Terms of use</a></li>
+          <li><a href="/delete-account">Delete account</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="mailto:contact@billtracking.org">contact@billtracking.org</a></li>
+          <li><a href="mailto:accuracy@billtracking.org">accuracy@billtracking.org</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>BillTracking is an independent project · © 2026 billtracking.org</p>
+    </div>
+  </div>
+</footer>
+
+<!-- The site runtime: on this page it wires the chrome — the account pill and the
+     notifications bell — and no more. -->
+<script type="module" src="/assets/js/bt-web.js"></script>
+</body>
+</html>
