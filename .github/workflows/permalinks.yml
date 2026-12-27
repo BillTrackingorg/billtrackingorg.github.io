@@ -254,15 +254,22 @@ jobs:
 
       # The public feed — every month file since each legislature's own first month,
       # plus the PER-BOT corrections sheets the bots write and the app reads
-      # (us-overrides + eu-overrides; the root overrides.jsonl is a dead legacy). A
-      # 404 is a quiet month ONLY for the current month; a 404 or empty body for any
-      # PAST month is an upstream failure. curl gets retries + a time budget;
+      # (us-overrides + eu-overrides; the root overrides.jsonl is a dead legacy).
+      # WHICH MONTHS: the data repo's own list of its files (its tree), read once. A
+      # past month the list does not hold had no posts (a recess, or the months
+      # before a legislature's first post), so it is not asked for and is no fault: a
+      # bot writes no file for a month with nothing in it. A month the list holds must
+      # load whole from the host; a 404 or an empty body for one is an upstream
+      # failure. A month lost from the data repo itself takes its posts' pages with it,
+      # and the shrink guards below refuse to publish that. If the list cannot be read
+      # whole, every month is asked for, as before the list was read (2026-12-27), and
+      # a 404 is quiet only for the current month. curl gets retries + a time budget;
       # its status is read on its own line so a transport error can never
       # concatenate into a bogus code.
       # [2026-10-29, the website split] WHICH LEGISLATURES: the renderer's own list
       # (--list-legislatures: `id prefix feedSince`), which replaced a hard-coded
       # `for bot in us eu` and the FEED_EPOCH start month: each legislature is read
-      # from its feedSince, so a past month's 404 is fatal only from then on. The main
+      # from its feedSince. The main
       # run reads every launched legislature (the corrections log lists them all; a
       # row registered ahead of its launch is left out, so its planned month passing
       # is never a vanished one); a called run reads its own. A legislature with no
@@ -274,9 +281,19 @@ jobs:
         id: fetch
         env:
           FEED: https://feed.billtracking.org
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           mkdir -p feed
+          listed=0
+          if gh api 'repos/BillTrackingorg/billtracking-feed/git/trees/main' > feed-root.json 2>/dev/null \
+             && [ "$(jq -r '.truncated' feed-root.json)" = "false" ]; then
+            jq -r '.tree[] | select(.type == "blob") | .path' feed-root.json > feed-root.txt
+            listed=1
+            echo "the data repo lists $(grep -c '\.jsonl$' feed-root.txt || true) .jsonl files at its root"
+          else
+            echo "::warning::the data repo's file list could not be read: every month since each legislature's first is asked for, and a month with no file fails this run"
+          fi
           fetch() {  # fetch URL DEST -> echoes the HTTP code (000 on transport failure)
             # -L (2026-10-29, the app's feed scale build): the feed is read at its own address;
             # the old github.io address answers a 301 to it, and a fetch that still meets one
@@ -296,10 +313,17 @@ jobs:
               mm=$(printf '%02d' "$m")
               current=0; [ "$y" -eq "$now_y" ] && [ "$m" -eq "$now_m" ] && current=1
               f="${prefix}${y}-${mm}.jsonl"
-              code=$(fetch "$FEED/$f" "feed/$f")
-              if [ "$code" = "404" ]; then
+              if [ "$current" = "0" ] && [ "$listed" = "1" ] && ! grep -qxF "$f" feed-root.txt; then
+                echo "no $f: the data repo holds none (no posts that month)"
+                code=skip
+              else
+                code=$(fetch "$FEED/$f" "feed/$f")
+              fi
+              if [ "$code" = "skip" ]; then :
+              elif [ "$code" = "404" ]; then
                 rm -f "feed/$f"
                 if [ "$current" = "1" ]; then echo "no $f yet (current month)";
+                elif [ "$listed" = "1" ]; then echo "::error::$f is in the data repo, but the host answers 404 — a published month cannot vanish; refusing to render a shrunken site"; exit 1;
                 else echo "::error::$f returned 404 — a PAST month is immutable and cannot vanish; refusing to render a shrunken site"; exit 1; fi
               elif [ "$code" != "200" ]; then echo "::error::feed fetch $f returned $code"; exit 1;
               else
