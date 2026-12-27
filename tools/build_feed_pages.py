@@ -179,6 +179,36 @@ LEGISLATURES: dict[str, dict[str, str]] = {
             "since 17 July 2026."
         ),
     },
+    "uk": {
+        # The registry's names, explainer and accent (the UK, being tested).
+        # OWNER WORDS PENDING (UK): the page words below, after the Canada
+        # row, for the owner's copy pass; they claim nothing the posting
+        # contract has not settled. The source is named as the methodology
+        # page names it, never "the official record": the UK's copy law (its
+        # explainer pack, L1) does not give Parliament's bills data that name.
+        "polity_name": "UK Parliament",
+        "eyebrow": "UK tracker",
+        "h1": "The UK feed",
+        # Tracking since (D30): the registry's `feedSince` month until the UK
+        # publishes its first post, then that post's day, as the US and EU
+        # rows name theirs.
+        "intro": (
+            "A live feed of the UK Parliament — bills as they move, from "
+            "Parliament's bills data and Hansard. {window}; tracking since "
+            "December 2026."
+        ),
+        "window": "Now in the current session",
+        "explainer_url": "/uk-process",
+        "explainer_label": "How a bill becomes law",
+        "accent": "#012169",
+        "title": "The UK feed — Parliament as it moves | BillTracking",
+        "og_title": "The UK feed — Parliament as it moves",
+        "description": (
+            "A live feed of the UK Parliament — bills as they move, from "
+            "Parliament's bills data and Hansard. Now in the current "
+            "session; tracking since December 2026."
+        ),
+    },
     "ca": {
         # The registry's names, explainer and accent (Canada, being tested).
         # OWNER WORDS PENDING (Canada): the page words below, after the US and
