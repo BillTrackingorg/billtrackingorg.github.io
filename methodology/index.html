@@ -34,11 +34,27 @@
     .m-fold-title { font-family: var(--sans); font-weight: 600; font-size: 15px; line-height: 20px; color: var(--ink); }
     .m-fold-head .m-chev { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2;
       stroke-linecap: round; stroke-linejoin: round; color: var(--ink-faint); }
-    .m-fold[open] > .m-fold-head .m-chev { transform: rotate(180deg); }
+    .m-fold > details[open] > .m-fold-head .m-chev { transform: rotate(180deg); }
     .m-fold-body { padding: 0 14px 14px; }
     .m-part { font-family: var(--serif); font-size: 1.1rem; font-weight: normal; color: var(--navy-ink);
       margin: 1rem 0 .4rem; }
     .m-part:first-child { margin-top: 0; }
+
+    .bt-testing {
+      margin: 0.9rem 0 0;
+      padding: 0.5rem 0.8rem;
+      border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent);
+      border-radius: 8px;
+      background: color-mix(in srgb, var(--gold) 18%, transparent);
+      color: var(--ink-soft);
+      font-family: var(--sans);
+      font-size: 0.82rem;
+      font-weight: 500;
+      line-height: 1.45;
+      max-width: none;
+    }
+
+    .m-fold > .bt-testing { margin: 14px 14px 0; }
 </style>
 
 </head>
@@ -61,13 +77,13 @@
   </div>
 </header>
 
-<main class="m-wrap">
+<main class="m-wrap" id="bt-methodology">
   <h1>How we choose what to post</h1>
   <p class="m-p">Every legislature publishes far more than anyone could follow. For each one we cover, this page explains where our information comes from, what we post and what we leave on the bill&#39;s page, and what has to be on the official record before we post a step. Where a choice rests on numbers, the numbers are here, with where they come from and when we measured them.</p>
   <p class="m-p">A bill appears in BillTracking when we first post about it. From then on, its page shows every step on the official record, including the ones we did not post.</p>
   <p class="m-p">New bills follow one rule everywhere: if posting every new bill would bury the steps that matter under bills that mostly never move, we post a bill when it makes progress, or straight away if it is of a kind that usually does; otherwise we post them all. Each section shows where that legislature&#39;s numbers fall.</p>
   <p class="m-p">When we change one of these rules, we change this page at the same time.</p>
-  <details class="m-fold"><summary class="m-fold-head"><span class="m-fold-title">United States</span><svg class="glyph m-chev" aria-hidden="true"><use href="#chevron-down"/></svg></summary><div class="m-fold-body">
+  <div class="m-fold" data-polity="us"><details><summary class="m-fold-head"><span class="m-fold-title">United States</span><svg class="glyph m-chev" aria-hidden="true"><use href="#chevron-down"/></svg></summary><div class="m-fold-body">
     <h2 class="m-part">Where the information comes from</h2>
     <p class="m-p">We read Congress.gov, the official website for federal legislation, run by the Library of Congress: each bill&#39;s full list of actions, its summaries by the Congressional Research Service, and the Senate&#39;s committee meetings. Our agenda posts also read the House&#39;s own schedules, published at docs.house.gov.</p>
     <p class="m-p">Congress.gov gives no time of day for an action. House actions usually appear the same day and Senate actions overnight, and some steps, such as a bill becoming law, can take days to appear.</p>
@@ -80,8 +96,8 @@
     <p class="m-p">We don&#39;t post introductions. In the 118th Congress (2023 to 2025), 16,565 bills and joint resolutions were introduced and 274 became law, about 1.7%. Posting each one would mean about 690 posts a month, almost all about bills that never move again. A bill is first posted when it takes a step we post, such as a committee report or a vote. (The Government Publishing Office&#39;s bill status data, counted on 24 December 2026.)</p>
     <h2 class="m-part">Before a step is posted</h2>
     <p class="m-p">A step is posted when it appears in the bill&#39;s list of actions on Congress.gov. If we can&#39;t tell what an entry means, we log it and post nothing. A step we first see more than 7 days after it happened is posted marked as an older action. One we first see more than 30 days after it happened is normally shown on the bill page only.</p>
-  </div></details>
-  <details class="m-fold"><summary class="m-fold-head"><span class="m-fold-title">European Union</span><svg class="glyph m-chev" aria-hidden="true"><use href="#chevron-down"/></svg></summary><div class="m-fold-body">
+  </div></details></div>
+  <div class="m-fold" data-polity="eu"><details><summary class="m-fold-head"><span class="m-fold-title">European Union</span><svg class="glyph m-chev" aria-hidden="true"><use href="#chevron-down"/></svg></summary><div class="m-fold-body">
     <h2 class="m-part">Where the information comes from</h2>
     <p class="m-p">There is no single EU record, so we read three official sources and check them against each other: the European Parliament&#39;s open data; the Publications Office&#39;s records, which also carry the Council&#39;s own documents; and the Legislative Observatory, Parliament&#39;s record of each file. Our agenda posts also read the Council&#39;s meetings calendar. We follow three kinds of procedure: the ordinary legislative procedure, consultation and consent.</p>
     <p class="m-p">The three sources can date the same step weeks apart. The Council&#39;s planned decisions are published in advance under the same codes as the real ones, so a code alone never proves the Council acted. The Legislative Observatory is usually a day or two behind, sometimes weeks. Some of Parliament&#39;s votes are by show of hands and have no numbers.</p>
@@ -95,7 +111,7 @@
     <h2 class="m-part">Before a step is posted</h2>
     <p class="m-p">A vote in Parliament is posted only when there is a record of the decision itself, from Parliament or the Publications Office. A planned vote, an agenda item or a vote on amendments is not enough. A Council step is posted only when it is in the Publications Office&#39;s records and the Council&#39;s own document confirms it, or the Legislative Observatory does on the same day. A Council code alone is never enough, and a step the records mark as cancelled is never posted.</p>
     <p class="m-p">A file&#39;s path follows the Legislative Observatory&#39;s list of key events as written, and each step since 2024 is checked against the Publications Office&#39;s records. A step that only one of the two shows is marked that way. A step we first see late is posted marked as an older action; one we first see more than 30 days after it happened is normally shown on the bill page only.</p>
-  </div></details>
+  </div></details></div>
 </main>
 
 <footer class="site-footer">
