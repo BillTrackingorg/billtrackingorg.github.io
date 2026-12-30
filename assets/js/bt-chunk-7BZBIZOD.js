@@ -1,0 +1,1 @@
+import{F as t}from"./bt-chunk-R4NFE46G.js";import{da as e}from"./bt-chunk-4OLNJHKK.js";import{g as r}from"./bt-chunk-PLQRIQAN.js";function n(){return t`<p class="bt-testing" role="note">${e.flag}</p>`}function g(o){return r(o)?n():t``}export{n as a,g as b};
