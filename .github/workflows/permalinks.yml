@@ -163,7 +163,7 @@ jobs:
       # run queued in the concurrency group checks out the commit the branch was
       # at when the run was created, not when it starts. (On a called run, this is
       # the caller's repository: the legislature's own.)
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0  # v7.0.0
         with:
           ref: main
 
@@ -176,7 +176,7 @@ jobs:
           [ "${GITHUB_REPOSITORY#*/}" = "$LEG" ] || { echo "::error::this workflow was called for the legislature \"$LEG\" from ${GITHUB_REPOSITORY}: a legislature's pages are written only into the repository named exactly its id"; exit 1; }
       - name: Check out the renderer (the main site's repository)
         if: inputs.legislature
-        uses: actions/checkout@v4
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0  # v7.0.0
         with:
           repository: BillTrackingorg/billtrackingorg.github.io
           ref: main
@@ -184,7 +184,7 @@ jobs:
 
       # Node 20 — the runtime the committed bundle targets (esbuild
       # `target: node20`; app repo site-build/core/build.mjs).
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
         with:
           node-version: '24'
           check-latest: true   # the newest Node 24, not the runner's cached one (24.21.0 lacked the 21 Oct 2026 fixes)
